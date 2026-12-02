@@ -8,7 +8,7 @@
 
 <p align="center"><img src="docs/images/workspace-failure.png" width="900" alt="CodeQuest mission workspace: a buggy class_average submission gets 1 of 10 tests passed, per-test verdicts, and a Mistake Memory card that assigns a debugging mission for a recurring off-by-one error"></p>
 
-Built by a team of three at the Vortexa Hackathon 2026 for problem statement E-02, "AI Coding Mentor & Debugging Missions". The brief and how each requirement maps to code and tests are in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
+Built by a team of three at the Vortexa Hackathon 2026 for problem statement E-02, "AI Coding Mentor & Debugging Missions". The brief and how each requirement maps to code and tests are in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md). A [prototype walkthrough video](https://drive.google.com/file/d/1IhBJMC5TJi_JOxqmZQ6HigkL5Eg9dfe7/view?usp=sharing) is on Google Drive.
 
 ## What it does
 

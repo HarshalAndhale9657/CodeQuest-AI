@@ -67,6 +67,41 @@ flowchart LR
 | Web app | `frontend/src/` | Landing, quest map, mission workspace, onboarding, roadmap, typing trainer, portfolio, arena, settings |
 | Extension | `extension/` | Side panel tutor on LeetCode (see [EXTENSION.md](EXTENSION.md)) |
 
+The page goes down three levels: who talks to whom (above), what is inside the API (below), and the life of a single submission (§2).
+
+### Inside the API
+
+Every decision a learner sees comes from the deterministic engines in the middle. The AI layer only rewords text that has already passed their checks.
+
+```mermaid
+flowchart TB
+    S["HTTP + service · api.py, service.py<br/>validation · auth · submission queue · rate limits · per-learner locks"]
+    subgraph EN["Deterministic engines (unit-tested)"]
+        J["Judge<br/>verdicts, explanations"]
+        MN["Mentor<br/>hint ladder, leak guard"]
+        LM["Learner model<br/>Elo, Mistake Memory"]
+        SG["Signals<br/>predict, pass review"]
+        PL["Plans<br/>roadmap, typing, imports"]
+    end
+    subgraph SB["Sandbox · fresh process per test"]
+        DK["DockerRunner<br/>hardened container"]
+        LO["LocalRunner<br/>constrained fallback"]
+    end
+    AI["Guarded AI (optional)<br/>fact check, leak guard, budget"]
+    DB[("SQLite · WAL")]
+    S -->|"202, judged in background"| J
+    J -->|"up to 4 tests in parallel"| DK
+    J -.->|"no Docker"| LO
+    J -->|"mistakes"| LM
+    S --> MN
+    MN -->|"counterexample search"| DK
+    S --> SG
+    S --> PL
+    MN -.-> AI
+    PL -.-> AI
+    LM --> DB
+```
+
 ---
 
 ## 2. The life of a submission
@@ -163,7 +198,7 @@ The counterexample finder (hint 2) also excludes every test input, hidden or vis
 |---|---|
 | Judging throughput | `ThreadPoolExecutor(2)` for submissions; inside a submission, up to 4 tests run in parallel |
 | Learner-state races | A per-learner `threading.Lock` around attempt creation, learning updates, hint unlocks, AI preference and Companion sync |
-| Flooding | Sliding-window rate limits: 6 submissions/min (shared with Arena runs and imports), 8 Companion chat messages/min. `429` with `Retry-After` |
+| Flooding | Sliding-window rate limits per learner: 6 submissions/min (shared with Arena runs and imports) and 30 Companion chat messages/min, answered with `429` and `Retry-After`. At most 8 chat messages/min may call the model; past that the tutor answers from rules |
 | Learner state | One JSON blob per user (`LearnerState`: theta, counts, mistakes, history, recurring, beaten, solved, ai_enabled). Adding a field needs no migration |
 | Crash recovery | On start-up, submissions stuck in `queued`/`running` for more than 2 minutes are marked as system errors (`Store.requeue_stale`) |
 

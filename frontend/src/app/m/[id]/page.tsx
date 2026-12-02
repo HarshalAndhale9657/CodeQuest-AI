@@ -533,7 +533,7 @@ function Workspace({
       <div className="flex h-9 shrink-0 items-center gap-3 border-b border-line px-3 text-sm text-text-2">
         <span>Python 3</span>
         <span className="inline-flex items-center gap-1 text-text-3">
-          <Lock size={12} aria-hidden /> Sandboxed
+          <Lock size={12} aria-hidden /> Isolated per test
         </span>
         <span className="ml-auto font-mono text-xs text-text-3">{challenge.id}.py</span>
         <button

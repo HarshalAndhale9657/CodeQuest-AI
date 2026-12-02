@@ -133,7 +133,7 @@ docs/                Architecture, mentor engine, security, API, extension, depl
 
 ## Limitations
 
-- **The hosted demo is not OS-sandboxed.** Render's free tier cannot start Docker containers, so the live API uses the local fallback runner and `/api/health` reports `"sandboxed": false`. The "Sandboxed" label in the editor header is static and does not reflect this. Run the API on a Docker host for the real sandbox.
+- **The hosted demo is not OS-sandboxed.** Render's free tier cannot start Docker containers, so the live API uses the local fallback runner and `/api/health` reports `"sandboxed": false` (the Arena page shows this). Run the API on a Docker host for the real sandbox.
 - **Cold starts.** The free Render instance sleeps when idle; the first request took 52 s when this README was written. Its SQLite data resets on every redeploy.
 - **Demo-grade accounts.** Sessions are anonymous bearer tokens with no password and no expiry.
 - **Single process.** Rate limits and the judge pool live in memory, so the API must run as one Uvicorn worker. SQLite limits it to one node.

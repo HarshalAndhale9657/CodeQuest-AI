@@ -96,7 +96,7 @@ export default function Landing() {
             )}
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-text-3">
               <li className="flex items-center gap-1.5">
-                <ShieldCheck size={15} className="text-green" aria-hidden /> Code runs in a locked sandbox
+                <ShieldCheck size={15} className="text-green" aria-hidden /> Each test runs in isolation
               </li>
               <li className="flex items-center gap-1.5">
                 <BadgeCheck size={15} className="text-blue" aria-hidden /> Hints are leak-checked

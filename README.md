@@ -49,7 +49,7 @@ flowchart LR
 
 1. The web app posts your code. The API checks the size (64 KiB max) and rate limit (6 submissions a minute), returns `202` and queues the job for a pool of two judge workers.
 2. The judge parses the code on the host, so syntax errors never run, and runs the static detectors on the AST.
-3. Each test runs in a fresh sandbox process, up to four at a time. The harness serialises your return value to typed JSON and the **host** compares it with the expected value, so a custom `__eq__` cannot fake a pass.
+3. Each test runs in a fresh container (or a fresh local process without Docker), up to four at a time. The harness serialises your return value to typed JSON and the **host** compares it with the expected value, so a custom `__eq__` cannot fake a pass.
 4. The judge maps each run to one of the four verdicts, writes the explanations and strips hidden-test data from the public result.
 5. A mistake confirmed by the failing tests goes into Mistake Memory. If it becomes recurring (seen in 2 of your last 5 attempts), the response includes an adaptation: a debug mission, re-ranked next missions and a pre-flight check.
 6. The web app polls `GET /api/submissions/{id}` and renders the per-test results. Hints are separate requests that go through the unlock gate and the leak guard.
@@ -75,7 +75,7 @@ cd backend
 python -m pip install -e ".[dev]"
 python -m uvicorn codequest.api:app --reload --port 8000
 
-# 3. Web app on http://localhost:3000 (in a second terminal)
+# 3. Web app on http://localhost:3000 (in a second terminal, from the repo root)
 cd frontend
 npm install                     # postinstall copies Monaco into public/monaco
 npm run dev

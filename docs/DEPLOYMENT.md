@@ -75,7 +75,7 @@ The Docker runner launches containers, so the API needs a host where it can reac
 ```bash
 # on the VM (Ubuntu example)
 sudo apt-get install -y docker.io python3.12 python3.12-venv
-git clone https://github.com/HarshalAndhale9657/CodeQuest-AI-AI-Coding-Mentor-Debugging-Missions.git codequest
+git clone https://github.com/HarshalAndhale9657/CodeQuest-AI.git codequest
 cd codequest
 docker build -f runner/Dockerfile -t codequest-judge:latest .
 python3.12 -m venv .venv && . .venv/bin/activate

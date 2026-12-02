@@ -2,7 +2,7 @@
 
 ## Development setup
 
-Follow the [Quick start](README.md#quick-start). In short: build the sandbox image, run the API from `backend/`, run the web app from `frontend/`, and load `extension/` unpacked.
+Follow the [Quickstart](README.md#quickstart). In short: build the sandbox image, run the API from `backend/`, run the web app from `frontend/`, and load `extension/` unpacked.
 
 ## Where things live
 

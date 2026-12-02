@@ -70,8 +70,8 @@ Pick one:
 
 | Option | Steps |
 |---|---|
-| **`extension.zip`** (recommended for users) | Download [`extension.zip`](https://github.com/HarshalAndhale9657/CodeQuest-AI-AI-Coding-Mentor-Debugging-Missions/raw/main/extension.zip) from the repository root and unzip it to a folder you will keep (Chrome loads it from that folder every time it starts). It contains only the extension, about 250 KB |
-| **Clone the repo** (recommended for developers) | `git clone https://github.com/HarshalAndhale9657/CodeQuest-AI-AI-Coding-Mentor-Debugging-Missions.git` |
+| **`extension.zip`** (recommended for users) | Download [`extension.zip`](https://github.com/HarshalAndhale9657/CodeQuest-AI/raw/main/extension.zip) from the repository root and unzip it to a folder you will keep (Chrome loads it from that folder every time it starts). It contains only the extension, about 250 KB |
+| **Clone the repo** (recommended for developers) | `git clone https://github.com/HarshalAndhale9657/CodeQuest-AI.git` |
 | **Download the whole repo** (no Git needed) | On the GitHub page click **Code → Download ZIP**, then unzip it. The extension is the `extension/` folder inside |
 
 ### 3.2 Load it into the browser
@@ -97,7 +97,7 @@ Click the CodeQuest icon at any time to open the side panel. It stays open while
 
 ### 3.3 Start the CodeQuest server
 
-The panel needs a CodeQuest API to talk to. For local use, start it from the repository root (full setup in the [main README](../README.md#quick-start)):
+The panel needs a CodeQuest API to talk to. For local use, start it from the repository root (full setup in the [main README](../README.md#quickstart)):
 
 ```bash
 cd backend
@@ -268,12 +268,12 @@ Everything coming from the page is treated as **untrusted** (any script on the p
 
 ```mermaid
 flowchart TD
-    M["POST /api/ext/chat<br/>mode, message, problem, code, history, hint_level"] --> RL{"8 messages / min<br/>per learner"}
+    M["POST /api/ext/chat<br/>mode, message, problem, code, history, hint_level"] --> RL{"30 messages / min<br/>per learner"}
     RL -- over --> R429["429 + Retry-After"]
     RL -- ok --> G{"Answer-seeking or<br/>prompt-injection phrasing?"}
     G -- yes --> REF["Refuse by rules<br/>offer hint / approach / review"]
     G -- no --> DET["Deterministic layer (always runs)<br/>tag → concept map · hint ladder · approach check<br/>static detectors on Python code"]
-    DET --> AIQ{"AI available, learner opted in,<br/>budget can cover $0.004?"}
+    DET --> AIQ{"AI available, learner opted in,<br/>under 8 model calls / min,<br/>budget can cover $0.004?"}
     AIQ -- no --> RULES["Reply from rules<br/>source: rules"]
     AIQ -- yes --> LLM["Model rewrites as a Socratic tutor<br/>grounded in VERIFIED NOTES"]
     LLM --> GUARD{"Output guard<br/>no code blocks · no code-shaped lines<br/>no Python statements · ≤ 1,200 chars"}
@@ -374,7 +374,7 @@ The default is the deployed API, `https://codequest-api-31eg.onrender.com`. It's
 | "Couldn't read this problem. Reload the LeetCode tab." | The tab was open before the extension was installed or reloaded | Reload the LeetCode tab |
 | Submissions are not detected | Content scripts were not injected into that tab, or you pressed **Run** (not **Submit**) | Reload the tab; only **Submit** results are tracked |
 | *Review my code* says it supports Python only | The editor language is not Python | Switch LeetCode's editor to Python 3, or use the approach/hint modes, which work for any language |
-| "That's a lot of questions in a minute" | 8 chat messages per minute per learner | Wait for the `Retry-After` time shown |
+| "That's a lot of questions in a minute" | 30 chat messages per minute per learner | Wait for the `Retry-After` time shown |
 | Replies are always labelled **CodeQuest**, never **AI tutor** | No API key on the server, AI switched off for your account, or budget spent | Expected and safe. Check CodeQuest **Settings → AI wording** |
 | A red error bar at the bottom of the panel | An unexpected script error | Reload the extension on `chrome://extensions`; if it persists, report the message shown |
 

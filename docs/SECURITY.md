@@ -138,7 +138,7 @@ The public hackathon demo is the one exception: Render's free tier can't start c
 | Extension auth | Separate token type that works only on `/api/ext/*`, issued through a single-use 6-character code valid 10 minutes, expires after 7 days |
 | CORS | Exact origins from `CQ_ALLOWED_ORIGINS`, plus a strict `^chrome-extension://[a-p]{32}$` regex; `GET`/`POST` only; no credentials |
 | Input validation | Pydantic models bound every field: lengths, numeric ranges, enums and slug regexes |
-| Rate limiting | Sliding window per learner: 6 submissions/min (shared with imports and Arena), 8 chat messages/min; `429` with `Retry-After` |
+| Rate limiting | Sliding window per learner: 6 submissions/min (shared with imports and Arena) and 30 chat messages/min, answered with `429` and `Retry-After`; at most 8 chat messages/min may call the model, after which replies come from rules |
 | Secrets | API keys live only in the server's environment / `.env` (gitignored). The frontend and extension never hold a provider key |
 | Errors | Infrastructure failures are reported as *"System error while judging. This is not your fault"* and logged server-side, never as a learner verdict or a stack trace |
 | Extension | Page messages re-validated in the service worker; all rendering via `textContent`; CSP `script-src 'self'`; optional host permission requested per origin; HTTPS required for non-local servers. Details in [EXTENSION.md §8–9](EXTENSION.md#8-permissions-explained) |
